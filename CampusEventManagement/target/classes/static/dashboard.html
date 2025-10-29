@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Event Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Campus Events</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/#events" class="nav-link">Events</a>
+                <div class="nav-auth" id="navAuth">
+                    <!-- Navigation will be updated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1 id="dashboardTitle">Dashboard</h1>
+                <p id="dashboardSubtitle">Manage your events and activities</p>
+            </div>
+
+            <div class="dashboard-nav">
+                <button class="active" onclick="showSection('events')">My Events</button>
+                <button onclick="showSection('create')">Create Event</button>
+                <button onclick="showSection('registrations')" id="registrationsTab">Registrations</button>
+                <button onclick="showSection('profile')">Profile</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Events Section -->
+                <div id="eventsSection" class="dashboard-section active">
+                    <h2>My Events</h2>
+                    <div id="myEventsGrid" class="events-grid">
+                        <!-- Events will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Create Event Section -->
+                <div id="createSection" class="dashboard-section">
+                    <h2>Create New Event</h2>
+                    <form id="createEventForm" class="event-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventTitle">Event Title *</label>
+                                <input type="text" id="eventTitle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventVenue">Venue *</label>
+                                <input type="text" id="eventVenue" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="eventDateTime">Date & Time *</label>
+                                <input type="datetime-local" id="eventDateTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventCoordinator">Coordinator</label>
+                                <input type="text" id="eventCoordinator">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDescription">Description</label>
+                            <textarea id="eventDescription" rows="4" placeholder="Describe your event..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Event</button>
+                    </form>
+                </div>
+
+                <!-- Registrations Section -->
+                <div id="registrationsSection" class="dashboard-section">
+                    <h2>Event Registrations</h2>
+                    <div id="registrationsList">
+                        <!-- Registrations will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profileSection" class="dashboard-section">
+                    <h2>Profile Information</h2>
+                    <div class="profile-info">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-details" id="profileDetails">
+                                <!-- Profile details will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Event Modal -->
+    <div id="editEventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editEventModal')">&times;</span>
+            <h2>Edit Event</h2>
+            <form id="editEventForm" class="event-form">
+                <input type="hidden" id="editEventId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEventTitle">Event Title *</label>
+                        <input type="text" id="editEventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEventVenue">Venue *</label>
+                        <input type="text" id="editEventVenue" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEventDateTime">Date & Time *</label>
+                        <input type="datetime-local" id="editEventDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEventCoordinator">Coordinator</label>
+                        <input type="text" id="editEventCoordinator">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editEventDescription">Description</label>
+                    <textarea id="editEventDescription" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Update Event</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Campus Event Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
